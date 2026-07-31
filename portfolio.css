@@ -1,0 +1,93 @@
+.page-hero{ padding: 76px 0 40px; border-bottom: 1px solid var(--line); }
+.page-hero h1{ font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 18px; }
+.page-hero__desc{ color: var(--stone); max-width: 62ch; font-size: 1.02rem; }
+
+/* quick jump */
+.section-jump{
+  display:flex; gap: 28px; flex-wrap:wrap;
+  padding: 22px 40px;
+  border-bottom: 1px solid var(--line);
+}
+.section-jump a{
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--stone);
+  text-transform: uppercase;
+  transition: color .2s;
+}
+.section-jump a:hover{ color: var(--wine); }
+
+/* section head */
+.clip-section{ padding: 76px 0; }
+.clip-section--alt{ background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.clip-section__head{
+  display:flex;
+  align-items:flex-end;
+  gap: 22px;
+  margin-bottom: 36px;
+}
+.clip-section__no{
+  font-family: var(--display);
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  line-height: 0.8;
+}
+.clip-section__head h2{ font-size: 1.8rem; margin-top: 4px; }
+
+/* clip list */
+.clip-list{ border-top: 1px solid var(--line); }
+.clip{ border-bottom: 1px solid var(--line); }
+.clip a{
+  display:flex;
+  align-items:center;
+  gap: 24px;
+  padding: 22px 18px;
+  position: relative;
+  transition: padding-left .3s ease, background .3s ease;
+}
+.clip a::before{
+  content:"";
+  position:absolute; left:0; top:0; bottom:0;
+  width: 3px;
+  background: var(--wine);
+  transform: scaleY(0);
+  transition: transform .3s ease;
+}
+.clip a:hover{ padding-left: 30px; background: rgba(122,30,46,0.035); }
+.clip a:hover::before{ transform: scaleY(1); }
+
+.clip__tag{
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--wine);
+  border: 1px solid var(--wine);
+  padding: 4px 9px;
+  flex-shrink:0;
+  white-space: nowrap;
+}
+.clip__title{
+  font-family: var(--display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  flex: 1;
+  line-height: 1.5;
+}
+.clip__go{
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--stone-light);
+  flex-shrink:0;
+  transition: color .2s;
+}
+.clip a:hover .clip__go{ color: var(--wine); }
+
+@media (max-width: 640px){
+  .clip a{ flex-wrap:wrap; gap: 10px 16px; padding: 20px 4px; }
+  .clip a:hover{ padding-left: 14px; }
+  .clip__title{ width:100%; order:3; }
+  .clip__go{ order:2; margin-left:auto; }
+  .section-jump{ padding: 20px 24px; }
+}

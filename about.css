@@ -1,0 +1,110 @@
+/* ============ PAGE HERO (shared pattern) ============ */
+.page-hero{
+  padding: 76px 0 60px;
+  border-bottom: 1px solid var(--line);
+}
+.page-hero h1{
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 14px 0 18px;
+}
+.page-hero__desc{ color: var(--stone); max-width: 60ch; font-size: 1.02rem; }
+
+/* ============ BIO ============ */
+.bio{ padding: 80px 0; }
+.bio__grid{
+  display:grid;
+  grid-template-columns: 300px 1fr;
+  gap: 64px;
+  align-items:start;
+}
+.bio__photo img{
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  filter: sepia(0.12) contrast(1.02);
+}
+.resume-btn{ width:100%; justify-content:center; margin-top: 18px; }
+.bio__text h2{ font-size: 1.7rem; margin-bottom: 18px; }
+.bio__text p{ color: var(--stone); margin-bottom: 16px; max-width: 62ch; }
+.chip-row{ display:flex; flex-wrap:wrap; gap: 10px; margin-top: 14px; }
+.chip{
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  color: var(--stone);
+  background: var(--paper);
+}
+
+/* ============ TIMELINE ============ */
+.timeline-section{ padding: 40px 0 100px; background: var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.timeline-section h2{ font-size: 1.9rem; margin: 10px 0 40px; }
+.timeline{ position: relative; padding-left: 28px; }
+.timeline::before{
+  content:"";
+  position:absolute; left:0; top:6px; bottom:6px;
+  width:1px; background: var(--line);
+}
+.timeline__item{
+  position:relative;
+  padding-bottom: 34px;
+}
+.timeline__item::before{
+  content:"";
+  position:absolute; left:-32px; top:5px;
+  width:9px; height:9px;
+  border-radius:50%;
+  background: var(--paper);
+  border: 2px solid var(--wine);
+}
+.timeline__date{
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.timeline__item h3{ font-size: 1.1rem; margin: 6px 0 4px; }
+.timeline__item p{ color: var(--stone); font-size: 0.92rem; }
+
+/* ============ TWO COL (internship / skills) ============ */
+.internship-section{ padding: 90px 0; }
+.two-col{ display:grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.two-col h2{ font-size: 1.7rem; margin: 10px 0 26px; }
+.mini-card{
+  border-left: 2px solid var(--gold);
+  padding: 4px 0 4px 18px;
+  margin-bottom: 24px;
+}
+.mini-card__date{ font-family: var(--mono); font-size: 0.7rem; color: var(--stone-light); }
+.mini-card h3{ font-size: 1rem; margin: 6px 0 2px; }
+.mini-card p{ font-size: 0.88rem; color: var(--stone); }
+.skill-block{ margin-bottom: 26px; }
+.skill-block h4{ font-size: 0.82rem; letter-spacing:0.05em; color: var(--ink); margin-bottom: 4px; font-family: var(--body); font-weight:600;}
+
+/* ============ ACHIEVEMENTS ============ */
+.achievements-section{ padding: 40px 0 110px; background: var(--paper); border-top: 1px solid var(--line); }
+.achievements-section h2{ font-size: 1.9rem; margin: 10px 0 34px; }
+.award-list{ display:flex; flex-direction:column; }
+.award{
+  display:flex;
+  align-items:baseline;
+  gap: 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.award:first-child{ border-top: 1px solid var(--line); }
+.award__year{
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--wine);
+  min-width: 64px;
+}
+.award h3{ font-size: 1.02rem; margin-bottom: 4px; }
+.award p{ font-size: 0.88rem; color: var(--stone); }
+
+@media (max-width: 900px){
+  .bio__grid{ grid-template-columns: 1fr; }
+  .bio__photo{ max-width: 260px; }
+  .two-col{ grid-template-columns: 1fr; gap: 44px; }
+}
